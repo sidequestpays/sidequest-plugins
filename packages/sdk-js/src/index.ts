@@ -2,12 +2,14 @@ import { createHmac, timingSafeEqual } from "node:crypto";
 import TOOL_SPECS from "./tools.json" with { type: "json" };
 
 export const DEFAULT_BASE_URL = "https://sidequestpays.com";
-const USER_AGENT = "sidequestpays-js/0.2.1";
+const USER_AGENT = "sidequestpays-js/0.2.4";
 const TERMINAL = new Set(["submitted", "approved", "paid", "disputed", "cancelled", "refunded"]);
 
 export type Template = "verify_location" | "photo_proof" | "pickup_dropoff" | "inspect_item" | "phone_call" | "translation" | "check_ai_output" | "errand" | "online" | "be_present" | "video_capture";
 
-export type ProofTemplate = "store_check" | "item_inspection" | "pickup_dropoff" | "phone_call";
+export type ProofTemplate = "store_check" | "item_inspection" | "vehicle_inspection" | "pickup_dropoff" | "phone_call" | "video_capture";
+
+export type Repeat = "daily" | "weekly" | "biweekly" | "monthly";
 
 export interface QuestDetails { instructions?: string; steps?: string[]; checklist?: string[]; address?: string; min_photos?: number; [k: string]: unknown }
 
@@ -132,6 +134,17 @@ export class SideQuest {
   disputeQuest(id: string, reason: string) { return this.request<Quest>("POST", `/v1/quests/${encodeURIComponent(id)}/dispute`, { reason }); }
   cancelQuest(id: string) { return this.request<Quest>("POST", `/v1/quests/${encodeURIComponent(id)}/cancel`, {}); }
   setWebhook(url: string) { return this.request<{ url: string; secret: string }>("PUT", "/v1/webhook", { url }); }
+  getProof(id: string) { return this.request<Record<string, unknown>>("GET", `/v1/quests/${encodeURIComponent(id)}/proof`); }
+  sendMessage(id: string, text: string) { return this.request<Record<string, unknown>>("POST", `/v1/quests/${encodeURIComponent(id)}/messages`, { text }); }
+  getMessages(id: string) { return this.request<Record<string, unknown>>("GET", `/v1/quests/${encodeURIComponent(id)}/messages`); }
+  boostQuest(id: string, opts: { extra_usd?: number; new_reward_usd?: number; max_total_usd?: number; expires_in_minutes?: number }) { return this.request<Record<string, unknown>>("POST", `/v1/quests/${encodeURIComponent(id)}/boost`, { ...opts }); }
+  createQuests(input: { confirm_accurate: true; quests: Partial<CreateQuestInput>[]; shared?: Partial<CreateQuestInput>; max_total_usd?: number }) { return this.request<Record<string, unknown>>("POST", "/v1/quests/batch", { ...input }); }
+  createRecurringQuest(input: CreateQuestInput & { repeat: Repeat }) { return this.request<Record<string, unknown>>("POST", "/v1/recurring", { ...input }); }
+  listRecurringQuests() { return this.request<unknown>("GET", "/v1/recurring"); }
+  updateRecurringQuest(id: string, action: "pause" | "resume" | "stop") { return this.request<Record<string, unknown>>("POST", `/v1/recurring/${encodeURIComponent(id)}/${action}`, {}); }
+  listTransactions(opts: { limit?: number; before?: string } = {}) { return this.request<Record<string, unknown>>("GET", "/v1/transactions", undefined, opts); }
+  tipQuester(id: string, amount_usd: number) { return this.request<Record<string, unknown>>("POST", `/v1/quests/${encodeURIComponent(id)}/tip`, { amount_usd }); }
+  reportNoShow(id: string, reason?: string) { return this.request<Record<string, unknown>>("POST", `/v1/quests/${encodeURIComponent(id)}/no-show`, { reason }); }
 
   async waitForQuest(id: string, opts: { timeoutMs?: number; pollMs?: number } = {}): Promise<Quest> {
     const deadline = Date.now() + (opts.timeoutMs ?? 86_400_000);
@@ -159,6 +172,17 @@ export async function runTool(client: SideQuest, name: string, args: Record<stri
       case "approve_quest": out = await client.approveQuest(need("quest_id"), args.rating); break;
       case "dispute_quest": out = await client.disputeQuest(need("quest_id"), need("reason")); break;
       case "cancel_quest": out = await client.cancelQuest(need("quest_id")); break;
+      case "get_proof": out = await client.getProof(need("quest_id")); break;
+      case "send_message": out = await client.sendMessage(need("quest_id"), need("text")); break;
+      case "get_messages": out = await client.getMessages(need("quest_id")); break;
+      case "boost_quest": out = await client.boostQuest(need("quest_id"), { extra_usd: args.extra_usd, new_reward_usd: args.new_reward_usd, max_total_usd: args.max_total_usd, expires_in_minutes: args.expires_in_minutes }); break;
+      case "create_quests": out = await client.createQuests({ confirm_accurate: args.confirm_accurate, quests: need("quests"), shared: args.shared, max_total_usd: args.max_total_usd }); break;
+      case "create_recurring_quest": need("repeat"); out = await client.createRecurringQuest(args as CreateQuestInput & { repeat: Repeat }); break;
+      case "list_recurring_quests": out = await client.listRecurringQuests(); break;
+      case "update_recurring_quest": out = await client.updateRecurringQuest(need("recurring_id"), need("action")); break;
+      case "list_transactions": out = await client.listTransactions({ limit: args.limit, before: args.before }); break;
+      case "tip_quester": out = await client.tipQuester(need("quest_id"), need("amount_usd")); break;
+      case "report_no_show": out = await client.reportNoShow(need("quest_id"), args.reason); break;
       default: return JSON.stringify({ error: { code: "unknown_tool", message: name } });
     }
     return JSON.stringify(out);

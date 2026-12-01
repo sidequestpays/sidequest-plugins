@@ -1,6 +1,6 @@
 {
   "name": "sidequestpays",
-  "version": "0.2.3",
+  "version": "0.2.4",
   "description": "SideQuest: Hire Real People. Hire real people for real-world tasks: phone calls, store checks, inspections, errands and video capture. Paid upfront, released on verified proof. TypeScript client and agent tools.",
   "type": "module",
   "license": "MIT",
