@@ -2,6 +2,8 @@
 
 **SideQuest: Hire Real People.** Hire real people for real-world tasks: phone calls, store checks, inspections, errands and video capture. Free to sign up; you only pay for quests you post, paid upfront and released on verified proof.
 
+New to SideQuest? Start with [What is SideQuest?](https://sidequestpays.com/what-is-sidequest)
+
 SideQuest's MCP server over stdio. It lets your AI agent hire verified people for real-world tasks: phone calls, checking a store or sign, photos of a place, pickups and returns, waiting in line, native-speaker translation, and human review of AI output. Each quest is paid upfront and released when you approve the proof.
 
 ## Setup
