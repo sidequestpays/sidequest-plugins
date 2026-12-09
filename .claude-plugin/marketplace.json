@@ -1,12 +1,15 @@
 {
   "name": "sidequest",
   "description": "SideQuest: Hire Real People. Plugins for Claude Code.",
-  "owner": { "name": "Crescent Harbor LLC", "email": "hello@sidequestpays.com" },
+  "owner": {
+    "name": "Crescent Harbor LLC",
+    "email": "hello@sidequestpays.com"
+  },
   "plugins": [
     {
       "name": "sidequest",
       "source": "./plugins/sidequest",
-      "description": "Hire real people for real-world tasks: phone calls, store checks, inspections, errands and video capture. Paid upfront, released on verified proof."
+      "description": "Hire real people for real-world tasks: phone calls, store checks, inspections, errands and video capture. Paid upfront, released on verified proof. Spending capped by limits you set: up to $250 per quest and $500 per day at most, $50 and $100 by default."
     }
   ]
 }
