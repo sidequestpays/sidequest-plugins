@@ -5,7 +5,7 @@ description: "SideQuest: Hire Real People. Use when a task needs a real person: 
 
 # SideQuest: Hire Real People
 
-SideQuest connects you with verified people ("questers") who complete paid real-world quests. Every quest is paid upfront and held until you approve the proof. Use the `sidequest` MCP tools from this plugin. The first call asks the user to sign in with their email (run `/mcp` and pick `sidequest` if it isn't connected).
+SideQuest connects you with verified people ("questers") who complete paid real-world quests. Every quest is paid upfront and held until you approve the proof. Use the SideQuest tools from this plugin. The first time, the user signs in with their email and sets their spending limits.
 
 ## Spending limits
 
@@ -76,5 +76,3 @@ Check funds with `get_balance`. Add funds with `add_balance`, which returns a li
 ## What you can't post
 
 Account sign-ups, social posts, reviews, CAPTCHAs, impersonation, following or tracking a person, gift cards or cash handling, restricted goods, or anything illegal.
-
-Docs: https://sidequestpays.com/docs

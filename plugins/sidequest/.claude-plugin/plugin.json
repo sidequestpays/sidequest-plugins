@@ -1,11 +1,10 @@
 {
   "name": "sidequest",
   "displayName": "SideQuest: Hire Real People",
-  "version": "1.0.5",
+  "version": "1.0.6",
   "description": "SideQuest: Hire Real People. Hire real people for real-world tasks: phone calls, store checks, inspections, errands and video capture. Paid upfront, released on verified proof. Spending limits: when you connect you set a max per quest ($25, $50, $100 or $250; default $50) and a max per day ($50, $100, $250 or $500; default $100). Claude can never spend above them, and you can require email approval for every quest.",
   "author": {
     "name": "Crescent Harbor LLC",
-    "email": "hello@sidequestpays.com",
     "url": "https://sidequestpays.com"
   },
   "homepage": "https://sidequestpays.com",
@@ -16,7 +15,6 @@
   "repository": "https://github.com/sidequestpays/sidequest-plugins",
   "license": "MIT",
   "keywords": [
-    "mcp",
     "humans",
     "real-world tasks",
     "phone calls",
