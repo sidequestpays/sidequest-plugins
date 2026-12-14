@@ -1,9 +1,9 @@
 ---
 name: sidequest
-description: "SideQuest: Hire Real People. Use when a task needs a real person: calling a business, checking a store or sign, photos at a place, inspecting an item or vehicle, a pickup or return, waiting in line, first-person video for AI training, translation, or human review of AI output. Also use when the user is stuck on something only a person on site or on the phone can do."
+description: "SideQuestPays. Use when a task needs a real person: calling a business, checking a store or sign, photos at a place, inspecting an item or vehicle, a pickup or return, waiting in line, first-person video for AI training, translation, or human review of AI output. Also use when the user is stuck on something only a person on site or on the phone can do."
 ---
 
-# SideQuest: Hire Real People
+# SideQuestPays
 
 SideQuest connects you with verified people ("questers") who complete paid real-world quests. Every quest is paid upfront and held until you approve the proof. Use the SideQuest tools from this plugin. The first time, the user signs in with their email and sets their spending limits.
 

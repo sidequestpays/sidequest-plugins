@@ -1,7 +1,7 @@
 [
   {
     "name": "list_templates",
-    "description": "List the quest types a person can do for you. In person (needs lat/lng): verify_location, photo_proof, pickup_dropoff, inspect_item, be_present (stay somewhere for a scheduled window with timed photo check-ins). Remote (anyone, anywhere, optionally limited to a country): phone_call, translation, check_ai_output, video_capture (first-person video of a task for AI and robotics training data, recorded in the app, 24 hours to finish). Also lists proof_templates (store_check, item_inspection, vehicle_inspection, pickup_dropoff, phone_call, video_capture): ready-made checklists and required proof for common jobs that you can pass to create_quest as proof_template. Call this first to pick the right template.",
+    "description": "List the quest types a person can do for you. In person (needs lat/lng): verify_location, photo_proof, pickup_dropoff, inspect_item, be_present (stay somewhere for a scheduled window with timed photo check-ins). Remote (anyone, anywhere, optionally limited to a country): phone_call, translation, check_ai_output, video_capture (first-person video of a task for AI and robotics training data, recorded in the app, 24 hours to finish). Also lists proof_templates (store_check, item_inspection, vehicle_inspection, property_check, pickup_dropoff, phone_call, video_capture): ready-made checklists and required proof for common jobs that you can pass to create_quest as proof_template. Call this first to pick the right template.",
     "input_schema": {
       "type": "object",
       "properties": {},
@@ -45,9 +45,10 @@
             "pickup_dropoff",
             "phone_call",
             "vehicle_inspection",
+            "property_check",
             "video_capture"
           ],
-          "description": "Optional proof template from list_templates: store_check (open, in stock, as posted), item_inspection (listing or item inspection), vehicle_inspection (VIN, odometer, all four sides), pickup_dropoff, phone_call, or video_capture (video for AI training). Pre-fills the checklist, brief.how, and required proof (photo count, call recording). Anything you send in details.checklist, details.min_photos, or brief.how overrides it. template defaults to the one it is for."
+          "description": "Optional proof template from list_templates: store_check (open, in stock, as posted), item_inspection (listing or item inspection), vehicle_inspection (VIN, odometer, all four sides), property_check (vacant home walk-through, look and photograph only), pickup_dropoff, phone_call, or video_capture (video for AI training). Pre-fills the checklist, brief.how, and required proof (photo count, call recording). Anything you send in details.checklist, details.min_photos, or brief.how overrides it. template defaults to the one it is for."
         },
         "title": {
           "type": "string",
@@ -536,9 +537,10 @@
                 "pickup_dropoff",
                 "phone_call",
                 "vehicle_inspection",
+                "property_check",
                 "video_capture"
               ],
-              "description": "Optional proof template from list_templates: store_check (open, in stock, as posted), item_inspection (listing or item inspection), vehicle_inspection (VIN, odometer, all four sides), pickup_dropoff, phone_call, or video_capture (video for AI training). Pre-fills the checklist, brief.how, and required proof (photo count, call recording). Anything you send in details.checklist, details.min_photos, or brief.how overrides it. template defaults to the one it is for."
+              "description": "Optional proof template from list_templates: store_check (open, in stock, as posted), item_inspection (listing or item inspection), vehicle_inspection (VIN, odometer, all four sides), property_check (vacant home walk-through, look and photograph only), pickup_dropoff, phone_call, or video_capture (video for AI training). Pre-fills the checklist, brief.how, and required proof (photo count, call recording). Anything you send in details.checklist, details.min_photos, or brief.how overrides it. template defaults to the one it is for."
             },
             "title": {
               "type": "string",
@@ -744,233 +746,92 @@
           "items": {
             "type": "object",
             "properties": {
-              "template": {
-                "type": "string",
-                "enum": [
-                  "errand",
-                  "online",
-                  "verify_location",
-                  "photo_proof",
-                  "pickup_dropoff",
-                  "inspect_item",
-                  "be_present",
-                  "phone_call",
-                  "translation",
-                  "check_ai_output",
-                  "video_capture"
-                ],
-                "description": "Quest type from list_templates. Required unless proof_template is set."
-              },
-              "proof_template": {
-                "type": "string",
-                "enum": [
-                  "store_check",
-                  "item_inspection",
-                  "pickup_dropoff",
-                  "phone_call",
-                  "vehicle_inspection",
-                  "video_capture"
-                ],
-                "description": "Optional proof template from list_templates: store_check (open, in stock, as posted), item_inspection (listing or item inspection), vehicle_inspection (VIN, odometer, all four sides), pickup_dropoff, phone_call, or video_capture (video for AI training). Pre-fills the checklist, brief.how, and required proof (photo count, call recording). Anything you send in details.checklist, details.min_photos, or brief.how overrides it. template defaults to the one it is for."
-              },
               "title": {
                 "type": "string",
                 "maxLength": 140,
-                "description": "Short, clear instruction, e.g. 'Confirm Joe's Hardware at 12 Main St is open and photograph posted hours'."
+                "description": "Title for this quest, if it differs."
+              },
+              "lat": {
+                "type": "number",
+                "description": "Latitude of this quest."
+              },
+              "lng": {
+                "type": "number",
+                "description": "Longitude of this quest."
+              },
+              "zip": {
+                "type": "string",
+                "description": "ZIP or postal code of this quest."
+              },
+              "country": {
+                "type": "string",
+                "description": "2-letter ISO code, for remote quests."
+              },
+              "reward_usd": {
+                "type": "number",
+                "minimum": 5,
+                "maximum": 1000,
+                "description": "Task price for this quest, if it differs."
+              },
+              "starts_at": {
+                "type": "string",
+                "description": "Scheduled start for this quest, ISO 8601 with timezone."
+              },
+              "ends_at": {
+                "type": "string",
+                "description": "Scheduled end for this quest, ISO 8601 with timezone."
               },
               "brief": {
                 "type": "object",
-                "description": "The quest brief. Fill in every field that applies so the quester has no ambiguity. what, how, and (for in-person quests) where are required. If the person you're helping hasn't told you something, ask them instead of guessing.",
+                "description": "Brief fields for this quest. Merged over shared.brief.",
                 "properties": {
-                  "what": {
-                    "type": "string",
-                    "description": "The exact task and the deliverable. Example: 'Two current photos of the outside of the condo building.'"
-                  },
                   "where": {
                     "type": "string",
-                    "description": "The exact spot and how to access it, beyond the address: which entrance, side of the building, floor, public or private area, whether entry is arranged."
-                  },
-                  "when": {
-                    "type": "string",
-                    "description": "Deadline or time window, and best time of day if it matters (daylight, business hours)."
+                    "description": "The exact spot and how to access it."
                   },
                   "which": {
                     "type": "string",
-                    "description": "Details that identify the right target: building number, sign color, listing ID, item description."
+                    "description": "What identifies the right target here."
                   },
-                  "how": {
+                  "when": {
                     "type": "string",
-                    "description": "What the proof must show: number of photos, angles, what must be visible, what to write or confirm."
-                  },
-                  "why": {
-                    "type": "string",
-                    "description": "The purpose, so the quester can make good judgment calls."
-                  },
-                  "who": {
-                    "type": "string",
-                    "description": "Anyone to talk to or ask for, and anyone not to involve. Whether people may appear in photos."
-                  },
-                  "if_different": {
-                    "type": "string",
-                    "description": "What to do if things aren't as expected: closed, not found, blocked view, item sold."
+                    "description": "Deadline or time window here."
                   }
                 }
               },
               "details": {
                 "type": "object",
-                "description": "Optional extras shown to the quester: ordered steps, a yes/no checklist (the quester must answer every item and explain any no), and the street address.",
+                "description": "Details for this quest. Merged over shared.details.",
                 "properties": {
-                  "instructions": {
-                    "type": "string",
-                    "description": "What to do and what good proof looks like."
-                  },
-                  "steps": {
-                    "type": "array",
-                    "items": {
-                      "type": "string"
-                    },
-                    "description": "Ordered steps."
-                  },
-                  "checklist": {
-                    "type": "array",
-                    "items": {
-                      "type": "string"
-                    },
-                    "description": "Yes/no items the quester confirms."
-                  },
                   "address": {
                     "type": "string",
-                    "description": "Street address, if any. For US addresses, lat and lng become optional: SideQuest finds the spot from the address. If you send both and they are more than a mile apart, your lat and lng are kept and the response includes a location_note."
+                    "description": "Street address. For US addresses, lat and lng become optional."
                   },
                   "dropoff_address": {
                     "type": "string",
-                    "description": "pickup_dropoff only: the drop-off street address. details.address is the pickup. Lets the quester see the pickup-to-drop-off distance before accepting."
-                  },
-                  "min_photos": {
-                    "type": "number",
-                    "minimum": 0,
-                    "maximum": 8,
-                    "description": "Minimum photos the quester must submit."
-                  },
-                  "video": {
-                    "type": "object",
-                    "description": "For video_capture quests.",
-                    "properties": {
-                      "min_minutes": {
-                        "type": "number",
-                        "minimum": 1,
-                        "maximum": 120,
-                        "description": "Total minutes of video needed. Default 10."
-                      },
-                      "view": {
-                        "type": "string",
-                        "enum": [
-                          "first_person",
-                          "third_person"
-                        ],
-                        "description": "first_person (default): phone at eye level, hands in view. third_person: filmed from the side."
-                      }
-                    }
+                    "description": "pickup_dropoff only: the drop-off address."
                   },
                   "call": {
                     "type": "object",
-                    "description": "For phone_call quests and remote translation quests (the person the quester interprets for). number is required.",
+                    "description": "Phone numbers for this quest.",
                     "properties": {
                       "number": {
-                        "type": "string",
-                        "description": "The number to call, with country code."
+                        "type": "string"
                       },
                       "numbers": {
                         "type": "array",
                         "items": {
                           "type": "string"
                         },
-                        "maxItems": 25,
-                        "description": "To have one quester call several numbers (up to 25), list them all here. number can then be omitted."
-                      },
-                      "if_no_answer": {
-                        "type": "string",
-                        "enum": [
-                          "voicemail",
-                          "retry_then_voicemail"
-                        ],
-                        "description": "voicemail (default): leave the message as a voicemail. retry_then_voicemail: call up to 3 times, then leave a voicemail. Either counts as done."
-                      },
-                      "callback_number": {
-                        "type": "string",
-                        "description": "Number to leave in voicemails for callbacks."
-                      },
-                      "record": {
-                        "type": "boolean",
-                        "description": "Record the call, voicemails included (the quester announces it if someone answers)."
+                        "maxItems": 25
                       }
                     }
                   }
                 }
-              },
-              "lat": {
-                "type": "number",
-                "description": "Latitude where the quest happens. Required for in-person templates unless details.address is a US street address. Ignored for remote ones."
-              },
-              "lng": {
-                "type": "number",
-                "description": "Longitude where the quest happens. Required for in-person templates unless details.address is a US street address. Ignored for remote ones."
-              },
-              "country": {
-                "type": "string",
-                "description": "Optional 2-letter ISO code. For remote quests, only questers in this country can claim it (for example NG for a quest needing local knowledge of Nigeria)."
-              },
-              "language": {
-                "type": "string",
-                "description": "Language needed, like Spanish or Yoruba. Required for translation quests, which only go to questers who list this language. Translation happens on a recorded phone call with details.call.number, unless in_person is true."
-              },
-              "zip": {
-                "type": "string",
-                "description": "Optional ZIP or postal code of the quest location."
-              },
-              "reward_usd": {
-                "type": "number",
-                "minimum": 5,
-                "maximum": 1000,
-                "description": "The task price. SideQuest pays the quester from the task price; for remote quests the quester's pay depends on where they are."
-              },
-              "expires_in_minutes": {
-                "type": "number",
-                "minimum": 5,
-                "maximum": 86400,
-                "description": "How long the quest stays open for a quester to accept, counted from when it is paid. Default 5 minutes. Offers go to questers who are online right now; if nobody accepts in time the quest is cancelled and the full amount is credited to your SideQuest balance, so you can post again with a higher reward. Ignored when starts_at/ends_at are set (the quest expires at ends_at)."
-              },
-              "expires_in_hours": {
-                "type": "number",
-                "minimum": 0.1,
-                "maximum": 1440,
-                "description": "Same as expires_in_minutes, in hours."
-              },
-              "expires_at": {
-                "type": "string",
-                "description": "Alternative to expires_in_minutes: an exact ISO 8601 time with timezone, at least 5 minutes away."
-              },
-              "starts_at": {
-                "type": "string",
-                "description": "Optional scheduled start, ISO 8601 with timezone, like 2026-11-05T18:00:00-05:00. Required for be_present. The quest stays claimable until it ends and is credited to your SideQuest balance automatically if nobody claims it in time."
-              },
-              "ends_at": {
-                "type": "string",
-                "description": "Scheduled end, ISO 8601 with timezone. Up to 12 hours after starts_at."
-              },
-              "checkin_every_minutes": {
-                "type": "number",
-                "minimum": 5,
-                "maximum": 60,
-                "description": "In-person quests only. The quester's app reminds them to take a photo this often during the window. Each check-in is time-stamped by SideQuest's server with GPS distance from the site, and you can see them live with get_quest. Required for be_present."
-              },
-              "preferred_quester_id": {
-                "type": "string",
-                "description": "Optional. Offer this quest first to a quester who did a good job for you before (the quester_id from get_quest on one of your approved or paid quests). If they're offline or pass, it goes to the next best quester as usual. For SideQuest's own test accounts, the quest is offered only to this quester and no other questers are notified."
               }
             }
           },
-          "description": "One entry per quest with what differs from shared."
+          "description": "One entry per quest with what differs from shared. The fields listed are the usual ones; any field from shared can also be set here to override it for that quest."
         },
         "max_total_usd": {
           "type": "number",
@@ -1022,9 +883,10 @@
             "pickup_dropoff",
             "phone_call",
             "vehicle_inspection",
+            "property_check",
             "video_capture"
           ],
-          "description": "Optional proof template from list_templates: store_check (open, in stock, as posted), item_inspection (listing or item inspection), vehicle_inspection (VIN, odometer, all four sides), pickup_dropoff, phone_call, or video_capture (video for AI training). Pre-fills the checklist, brief.how, and required proof (photo count, call recording). Anything you send in details.checklist, details.min_photos, or brief.how overrides it. template defaults to the one it is for."
+          "description": "Optional proof template from list_templates: store_check (open, in stock, as posted), item_inspection (listing or item inspection), vehicle_inspection (VIN, odometer, all four sides), property_check (vacant home walk-through, look and photograph only), pickup_dropoff, phone_call, or video_capture (video for AI training). Pre-fills the checklist, brief.how, and required proof (photo count, call recording). Anything you send in details.checklist, details.min_photos, or brief.how overrides it. template defaults to the one it is for."
         },
         "title": {
           "type": "string",

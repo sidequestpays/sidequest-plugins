@@ -7,7 +7,7 @@ const TERMINAL = new Set(["submitted", "approved", "paid", "disputed", "cancelle
 
 export type Template = "verify_location" | "photo_proof" | "pickup_dropoff" | "inspect_item" | "phone_call" | "translation" | "check_ai_output" | "errand" | "online" | "be_present" | "video_capture";
 
-export type ProofTemplate = "store_check" | "item_inspection" | "vehicle_inspection" | "pickup_dropoff" | "phone_call" | "video_capture";
+export type ProofTemplate = "store_check" | "item_inspection" | "vehicle_inspection" | "property_check" | "pickup_dropoff" | "phone_call" | "video_capture";
 
 export type Repeat = "daily" | "weekly" | "biweekly" | "monthly";
 

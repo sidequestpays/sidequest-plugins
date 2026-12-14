@@ -1,7 +1,7 @@
 {
   "name": "sidequestpays",
-  "version": "0.2.4",
-  "description": "SideQuest: Hire Real People. Hire real people for real-world tasks: phone calls, store checks, inspections, errands and video capture. Paid upfront, released on verified proof. TypeScript client and agent tools.",
+  "version": "0.2.5",
+  "description": "SideQuestPays. Hire real people for real-world tasks: phone calls, store checks, inspections, errands and video capture. Paid upfront, released on verified proof. TypeScript client and agent tools.",
   "type": "module",
   "license": "MIT",
   "author": "Crescent Harbor LLC <hello@sidequestpays.com>",

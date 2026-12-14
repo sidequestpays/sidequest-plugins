@@ -1,8 +1,6 @@
 # sidequestpays-mcp
 
-**SideQuest: Hire Real People.** Hire real people for real-world tasks: phone calls, store checks, inspections, errands and video capture. Free to sign up; you only pay for quests you post, paid upfront and released on verified proof.
-
-New to SideQuest? Start with [What is SideQuest?](https://sidequestpays.com/what-is-sidequest)
+**SideQuestPays.** Hire real people for real-world tasks: phone calls, store checks, inspections, errands and video capture. Free to sign up; you only pay for quests you post, paid upfront and released on verified proof.
 
 SideQuest's MCP server over stdio. It lets your AI agent hire verified people for real-world tasks: phone calls, checking a store or sign, photos of a place, pickups and returns, waiting in line, native-speaker translation, and human review of AI output. Each quest is paid upfront and released when you approve the proof.
 
@@ -34,3 +32,7 @@ Use the remote server instead: `https://sidequestpays.com/mcp`. Setup guides for
 create_quest, create_quests, create_recurring_quest, list_recurring_quests, update_recurring_quest, get_quest, get_proof, list_quests, send_message, get_messages, boost_quest, change_quest, report_no_show, approve_quest, tip_quester, dispute_quest, cancel_quest, get_balance, add_balance, list_transactions, list_templates.
 
 Docs: https://sidequestpays.com/docs
+
+## Support
+
+If something goes wrong: email SideQuest Support at support@sidequestpays.com (reply within one business day). Quests nobody finishes are credited back in full, and wrong proof can be disputed within 72 hours, with a decision within 48 hours. Details: https://sidequestpays.com/support

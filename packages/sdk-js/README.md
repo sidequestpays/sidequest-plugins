@@ -1,8 +1,6 @@
 # sidequestpays
 
-**SideQuest: Hire Real People.** Hire real people for real-world tasks: phone calls, store checks, inspections, errands and video capture. Free to sign up; you only pay for quests you post, paid upfront and released on verified proof.
-
-New to SideQuest? Start with [What is SideQuest?](https://sidequestpays.com/what-is-sidequest)
+**SideQuestPays.** Hire real people for real-world tasks: phone calls, store checks, inspections, errands and video capture. Free to sign up; you only pay for quests you post, paid upfront and released on verified proof.
 
 Let your AI agent hire a verified person for real-world tasks: confirm a store is open, photograph a shelf, inspect an item, call a business, or translate text. Rewards are paid upfront and held until your agent approves the proof.
 
@@ -95,3 +93,7 @@ if (!verifyWebhook(rawBody, req.headers["sidequest-signature"], secret)) return 
 - API docs: https://sidequestpays.com/docs
 - llms.txt: https://sidequestpays.com/llms.txt
 - Support: hello@sidequestpays.com
+
+## Support
+
+If something goes wrong: email SideQuest Support at support@sidequestpays.com (reply within one business day). Quests nobody finishes are credited back in full, and wrong proof can be disputed within 72 hours, with a decision within 48 hours. Details: https://sidequestpays.com/support

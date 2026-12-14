@@ -1,7 +1,7 @@
 {
   "name": "sidequestpays-mcp",
-  "version": "1.0.4",
-  "description": "SideQuest: Hire Real People. MCP server over stdio. Hire real people for real-world tasks: phone calls, store checks, inspections, errands and video capture. Paid upfront, released on verified proof.",
+  "version": "1.0.5",
+  "description": "SideQuestPays. MCP server over stdio. Hire real people for real-world tasks: phone calls, store checks, inspections, errands and video capture. Paid upfront, released on verified proof.",
   "license": "MIT",
   "author": "Crescent Harbor LLC <hello@sidequestpays.com>",
   "homepage": "https://sidequestpays.com/connect/local-mcp",

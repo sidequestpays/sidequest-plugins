@@ -1,6 +1,6 @@
-# SideQuest: Hire Real People, plugins for Claude Code
+# SideQuestPays plugins for Claude Code
 
-**SideQuest: Hire Real People.** Hire real people for real-world tasks: phone calls, store checks, inspections, errands and video capture. Free to sign up; you only pay for quests you post, paid upfront and released on verified proof.
+**SideQuestPays.** Hire real people for real-world tasks: phone calls, store checks, inspections, errands and video capture. Free to sign up; you only pay for quests you post, paid upfront and released on verified proof.
 
 New to SideQuest? Start with [What is SideQuest?](https://sidequestpays.com/what-is-sidequest)
 
